@@ -1,6 +1,8 @@
 package se.iths.alfred.jdbcspring;
 
 import se.iths.alfred.dbconnection.DatabaseManager;
+import se.iths.alfred.jdbcspring.dao.PersonDAO;
+import se.iths.alfred.jdbcspring.dao.PersonDAOImpl;
 import se.iths.alfred.jdbcspring.model.Person;
 
 import java.sql.Connection;
@@ -14,7 +16,21 @@ import java.util.List;
 public class Main {
 
     static void main() {
-        runMenu();
+        //Nedan är Håkans exempel code along med PersonDAO och PersonDAOImpl
+        PersonDAO personDAO = new PersonDAOImpl();
+        try {
+            Person person = personDAO.findById(2);
+            if (person == null) {
+                IO.println("Ingen person hittad");
+            } else {
+                IO.println("Person hittad: " + person.getFirstName() + " " + person.getLastName());
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        //Ovan är Håkans exempel code along
+
+        //        runMenu();
     }
 
     private static void runMenu() {
@@ -24,7 +40,8 @@ public class Main {
                     IO.readln("\nMeny:\n"
                             + "1. Lägg till person\n"
                             + "2. Visa alla sparade personer\n"
-                            + "3. Avsluta\n\n"
+                            + "3. Uppdatera en person\n"
+                            + "4. Avsluta\n\n"
                             + "Skriv en siffra och tryck Enter: ");
 
             switch (choice) {
@@ -32,17 +49,29 @@ public class Main {
                     IO.println("\n1. Lägg till person\n");
                     String firstName = IO.readln("Mata in förnamn: ");
                     String lastName = IO.readln("Mata in efternamn: ");
-                    Double salary = Double.valueOf(IO.readln("Mata in lön t.ex. 40000: "));
+                    Double income = Double.valueOf(IO.readln("Mata in lön t.ex. 40000: "));
                     LocalDate dob = LocalDate.parse(IO.readln(
                             "Mata in födelsedatum t.ex. 1965-11-22 (åååå-mm-dd): "));
-                    savePerson(firstName, lastName, salary, dob);
+                    savePerson(firstName, lastName, income, dob);
                 }
                 case "2" -> {
                     IO.println("\n2. Visa alla sparade personer:");
                     printPersons();
                 }
                 case "3" -> {
-                    IO.println("\n3. Avsluta. Hejdå!");
+                    IO.println("\n3. Uppdatera en person\n");
+                    printPersons();
+                    Integer id = Integer.valueOf(IO.readln("\nSkriv id för personen du vill uppdatera (t.ex 1): "));
+                    String firstName = IO.readln("Mata in förnamn: ");
+                    String lastName = IO.readln("Mata in efternamn: ");
+                    Double income = Double.valueOf(IO.readln("Mata in lön t.ex. 40000: "));
+                    LocalDate dob = LocalDate.parse(IO.readln(
+                            "Mata in födelsedatum t.ex. 1965-11-22 (åååå-mm-dd): "));
+                    updatePerson(id, firstName, lastName, dob, income);
+
+                }
+                case "4" -> {
+                    IO.println("\n4. Avsluta. Hejdå!");
                     return;
                 }
                 default -> IO.println("Ogiltigt val, försök igen.");
@@ -104,8 +133,9 @@ public class Main {
         }
     }
 
-    private static void updatePerson(int id) {
-        String sql = "UPDATE person SET first_name = ? last_name = ? WHERE person_id = ?";
+    private static void updatePerson(int id, String firstName, String lastName, LocalDate dob, Double income) {
+        String sql = "UPDATE person SET first_name = ?, last_name = ? " +
+                ", dob = ?, income = ? WHERE person_id = ?";
 
         try (Connection connection = DatabaseManager.getInstance().getConnection();
              PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -113,9 +143,11 @@ public class Main {
             stmt.setString(2, lastName);
             stmt.setDate(3, java.sql.Date.valueOf(dob));
             stmt.setDouble(4, income);
+            stmt.setInt(5, id);
             stmt.executeUpdate();
 
-            IO.println("Lagt till: " + firstName + " " + lastName);
+            IO.println("\nUppdaterat id " + id + ": " + firstName + " " + lastName);
+
 
         } catch (SQLException e) {
             e.printStackTrace();
