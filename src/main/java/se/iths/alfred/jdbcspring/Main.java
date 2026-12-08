@@ -1,8 +1,6 @@
 package se.iths.alfred.jdbcspring;
 
 import se.iths.alfred.dbconnection.DatabaseManager;
-import se.iths.alfred.jdbcspring.dao.PersonDAO;
-import se.iths.alfred.jdbcspring.dao.PersonDAOImpl;
 import se.iths.alfred.jdbcspring.model.Person;
 
 import java.sql.Connection;
@@ -17,20 +15,20 @@ public class Main {
 
     static void main() {
         //Nedan är Håkans exempel code along med PersonDAO och PersonDAOImpl
-        PersonDAO personDAO = new PersonDAOImpl();
-        try {
-            Person person = personDAO.findById(2);
-            if (person == null) {
-                IO.println("Ingen person hittad");
-            } else {
-                IO.println("Person hittad: " + person.getFirstName() + " " + person.getLastName());
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+//        PersonDAO personDAO = new PersonDAOImpl();
+//        try {
+//            Person person = personDAO.findById(2);
+//            if (person == null) {
+//                IO.println("Ingen person hittad");
+//            } else {
+//                IO.println("Person hittad: " + person.getFirstName() + " " + person.getLastName());
+//            }
+//        } catch (SQLException e) {
+//            e.printStackTrace();
+//        }
         //Ovan är Håkans exempel code along
 
-        //        runMenu();
+        runMenu();
     }
 
     private static void runMenu() {
