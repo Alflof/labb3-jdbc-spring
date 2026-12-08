@@ -14,20 +14,6 @@ import java.util.List;
 public class Main {
 
     static void main() {
-        //Nedan är Håkans exempel code along med PersonDAO och PersonDAOImpl
-//        PersonDAO personDAO = new PersonDAOImpl();
-//        try {
-//            Person person = personDAO.findById(2);
-//            if (person == null) {
-//                IO.println("Ingen person hittad");
-//            } else {
-//                IO.println("Person hittad: " + person.getFirstName() + " " + person.getLastName());
-//            }
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        }
-        //Ovan är Håkans exempel code along
-
         runMenu();
     }
 
@@ -89,8 +75,8 @@ public class Main {
         String sql = "SELECT * FROM person";
 
         try (Connection connection = DatabaseManager.getInstance().getConnection();
-             PreparedStatement stmt = connection.prepareStatement(sql)) {
-            ResultSet rs = stmt.executeQuery();
+             PreparedStatement stmt = connection.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
 
             Person person;
 

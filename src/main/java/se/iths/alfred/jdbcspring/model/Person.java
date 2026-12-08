@@ -1,7 +1,6 @@
 package se.iths.alfred.jdbcspring.model;
 
 import java.time.LocalDate;
-import java.util.List;
 
 public class Person {
 
@@ -10,7 +9,6 @@ public class Person {
     private String lastName;
     private LocalDate dob;
     private Double income;
-    private List<Task> taskList;
 
     public Person(Integer id, String firstName, String lastName, LocalDate dob, Double income) {
         this.id = id;
