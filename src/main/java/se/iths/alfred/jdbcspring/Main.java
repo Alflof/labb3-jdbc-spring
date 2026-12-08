@@ -78,15 +78,13 @@ public class Main {
              PreparedStatement stmt = connection.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
 
-            Person person;
-
             while (rs.next()) {
                 Integer id = rs.getObject("person_id", Integer.class);
                 String firstName = rs.getString("first_name");
                 String lastName = rs.getString("last_name");
                 LocalDate dob = rs.getDate("dob").toLocalDate();
                 Double income = rs.getObject("income", Double.class);
-                person = new Person(id, firstName, lastName, dob, income);
+                Person person = new Person(id, firstName, lastName, dob, income);
                 persons.add(person);
             }
         } catch (SQLException e) {
